@@ -3,11 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Windows 95 Simulator</title>
+    <title>Remix Gemini 95</title>
+    <meta
+      name="description"
+      content="Explore a retro OS reskinned with glossy early-2000s translucent blue glass chrome, crystal icons, and an interactive MP3 audio visualizer."
+    />
+    <meta property="og:title" content="Remix Gemini 95" />
+    <meta
+      property="og:description"
+      content="Explore a retro OS reskinned with glossy early-2000s translucent blue glass chrome, crystal icons, and an interactive MP3 audio visualizer."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <script type="importmap">
@@ -17,107 +28,103 @@
         }
       }
     </script>
-      <link rel="stylesheet" href="/index.css" />
+    <link rel="stylesheet" href="/index.css" />
   </head>
   <body>
     <div class="desktop" id="desktop">
-      <!-- Desktop Icons -->
-      <div class="icon" data-app="myComputer">
-        <img
-          src="https://storage.googleapis.com/gemini-95-icons/mycomputer.png"
-          alt="My Computer"
-          style="width: 70px; height: 50px"
-        />
-        <span>My Gemtop</span>
-      </div>
-      <div class="icon" data-app="chrome">
-        <img src="https://storage.googleapis.com/gemini-95-icons/chrome-icon-2.png" alt="Chrome" />
-        <span>Chrome</span>
-      </div>
-      <div class="icon" data-app="notepad">
-        <img src="https://storage.googleapis.com/gemini-95-icons/GemNotes.png" alt="Notepad" />
-        <span>GemNotes</span>
-      </div>
-      <div class="icon" data-app="paint">
-        <img src="https://storage.googleapis.com/gemini-95-icons/gempaint.png" alt="Paint" />
-        <span>GemPaint</span>
-      </div>
-      <div class="icon" data-app="doom">
-        <img
-          src="https://64.media.tumblr.com/1d89dfa76381e5c14210a2149c83790d/7a15f84c681c1cf9-c1/s540x810/86985984be99d5591e0cbc0dea6f05ffa3136dac.png"
-          alt="Doom II"
-        />
-        <span>Doom II</span>
-      </div>
-      <div class="icon" data-app="gemini">
-        <img
-          src="https://storage.googleapis.com/gemini-95-icons/GeminiChatRetro.png"
-          alt="Gemini App"
-        />
-        <span>Gemini App</span>
-      </div>
-      <div class="icon" data-app="minesweeper">
-        <img
-          src="https://storage.googleapis.com/gemini-95-icons/gemsweeper.png"
-          alt="Minesweeper"
-          style="width: 48px; height: 48px"
-        />
-        <span>GemSweeper</span>
-      </div>
-      <div class="icon" data-app="mediaPlayer">
-        <img
-          src="https://storage.googleapis.com/gemini-95-icons/ytmediaplayer.png"
-          alt="Media Player"
-          style="width: 48px; height: 48px"
-        />
-        <span>GemPlayer</span>
+      <!-- Desktop Icons Grid -->
+      <div class="desktop-icons" aria-label="Desktop Applications">
+        <button type="button" class="icon" data-app="myComputer">
+          <img data-icon="myComputer" src="/favicon.svg" alt="My Gemtop" referrerPolicy="no-referrer" />
+          <span>My Gemtop</span>
+        </button>
+        <button type="button" class="icon" data-app="mediaPlayer">
+          <img data-icon="mediaPlayer" src="/favicon.svg" alt="GemPlayer MP3" referrerPolicy="no-referrer" />
+          <span>GemPlayer</span>
+        </button>
+        <button type="button" class="icon" data-app="chrome">
+          <img data-icon="chrome" src="/favicon.svg" alt="Chrome" referrerPolicy="no-referrer" />
+          <span>Chrome</span>
+        </button>
+        <button type="button" class="icon" data-app="notepad">
+          <img data-icon="notepad" src="/favicon.svg" alt="GemNotes" referrerPolicy="no-referrer" />
+          <span>GemNotes</span>
+        </button>
+        <button type="button" class="icon" data-app="paint">
+          <img data-icon="paint" src="/favicon.svg" alt="GemPaint" referrerPolicy="no-referrer" />
+          <span>GemPaint</span>
+        </button>
+        <button type="button" class="icon" data-app="gemini">
+          <img data-icon="gemini" src="/favicon.svg" alt="Gemini App" referrerPolicy="no-referrer" />
+          <span>Gemini App</span>
+        </button>
+        <button type="button" class="icon" data-app="minesweeper">
+          <img data-icon="minesweeper" src="/favicon.svg" alt="GemSweeper" referrerPolicy="no-referrer" />
+          <span>GemSweeper</span>
+        </button>
+        <button type="button" class="icon" data-app="doom">
+          <img data-icon="doom" src="/favicon.svg" alt="Doom II" referrerPolicy="no-referrer" />
+          <span>Doom II</span>
+        </button>
       </div>
 
-
-      <!-- Windows -->
-      <div class="window resizable" id="myComputer">
+      <!-- My Gemtop Window -->
+      <div class="window resizable" id="myComputer" style="width: 440px; height: 320px;">
         <div class="window-titlebar">
-          <span class="window-title">My Gemtop</span>
+          <div class="window-title-group">
+            <img class="window-titlebar-icon" data-icon="myComputer" src="/favicon.svg" alt="" />
+            <span class="window-title">My Gemtop</span>
+          </div>
           <div class="window-controls">
-            <div class="window-minimize window-control-button">−</div>
-            <div class="window-close window-control-button">✕</div>
+            <button type="button" class="window-minimize window-control-button" title="Minimize" aria-label="Minimize">−</button>
+            <button type="button" class="window-maximize window-control-button" title="Maximize" aria-label="Maximize">□</button>
+            <button type="button" class="window-close window-control-button" title="Close" aria-label="Close">✕</button>
           </div>
         </div>
-        <div class="window-content" style="background-color: white">
-          <div id="c-drive-icon" class="window-icon">
-            <img src="https://storage.googleapis.com/gemini-95-icons/cdrive.png" alt="C Drive" />
-            <span>C:</span>
+        <div class="window-content explorer-content">
+          <div class="explorer-toolbar">
+            <button type="button" id="explorer-back-btn" class="aqua-btn" disabled>Back</button>
+            <div class="explorer-path-bar" id="explorer-path-text">My Gemtop</div>
           </div>
-          <div id="c-drive-content" style="display: none">
-            <div id="secret-image-icon" class="window-icon">
-              <img
-                src="https://win98icons.alexmeub.com/icons/png/paint_file-0.png"
-                alt="Secret File"
-              />
-              <span>dontshowthis<br />toanyone.jpg</span>
+          <div class="explorer-body">
+            <div id="c-drive-icon" class="window-icon">
+              <img data-icon="cDrive" src="/favicon.svg" alt="Local Disk (C:)" referrerPolicy="no-referrer" />
+              <span>Local Disk (C:)</span>
+            </div>
+            <div id="c-drive-content" style="display: none;">
+              <div id="secret-image-icon" class="window-icon">
+                <img data-icon="imageFile" src="/favicon.svg" alt="Secret File" referrerPolicy="no-referrer" />
+                <span>dontshowthis<br />toanyone.jpg</span>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="window resizable" id="chrome">
+      <!-- Chrome Browser Window -->
+      <div class="window resizable" id="chrome" style="width: 620px; height: 460px;">
         <div class="window-titlebar">
-          <span class="window-title">Chrome</span>
+          <div class="window-title-group">
+            <img class="window-titlebar-icon" data-icon="chrome" src="/favicon.svg" alt="" />
+            <span class="window-title">Chrome — Web Explorer</span>
+          </div>
           <div class="window-controls">
-            <div class="window-minimize window-control-button">−</div>
-            <div class="window-close window-control-button">✕</div>
+            <button type="button" class="window-minimize window-control-button" title="Minimize" aria-label="Minimize">−</button>
+            <button type="button" class="window-maximize window-control-button" title="Maximize" aria-label="Maximize">□</button>
+            <button type="button" class="window-close window-control-button" title="Close" aria-label="Close">✕</button>
           </div>
         </div>
         <div class="window-content">
           <div class="browser-toolbar">
             <div class="address-bar-container">
+              <span class="browser-address-label">Address</span>
               <input
                 type="text"
                 class="browser-address-bar"
                 placeholder="Enter a website URL..."
                 value="https://www.google.com"
               />
-              <button class="browser-go-button">Go!</button>
+              <button type="button" class="browser-go-button aqua-btn">Go</button>
             </div>
           </div>
           <div class="browser-viewport">
@@ -127,6 +134,7 @@
               src="https://web.archive.org/web/19990428171538/http://google.com/"
               width="100%"
               height="100%"
+              title="Chrome Retro Browser"
             ></iframe>
             <div class="browser-loading">
               Generating website...
@@ -135,258 +143,402 @@
         </div>
       </div>
 
-      <div class="window resizable" id="notepad">
+      <!-- GemNotes Window -->
+      <div class="window resizable" id="notepad" style="width: 480px; height: 360px;">
         <div class="window-titlebar">
-          <span class="window-title">GemNotes</span>
+          <div class="window-title-group">
+            <img class="window-titlebar-icon" data-icon="notepad" src="/favicon.svg" alt="" />
+            <span class="window-title">GemNotes</span>
+          </div>
           <div class="window-controls">
-            <div class="window-minimize window-control-button">−</div>
-            <div class="window-close window-control-button">✕</div>
+            <button type="button" class="window-minimize window-control-button" title="Minimize" aria-label="Minimize">−</button>
+            <button type="button" class="window-maximize window-control-button" title="Maximize" aria-label="Maximize">□</button>
+            <button type="button" class="window-close window-control-button" title="Close" aria-label="Close">✕</button>
           </div>
         </div>
-        <div class="window-content">
+        <div class="window-content notepad-window-content">
           <div class="notepad-menu">
-            <button class="notepad-story-button">Generate Story</button>
+            <button type="button" class="notepad-story-button aqua-btn">Generate Story</button>
           </div>
           <textarea
             class="notepad-textarea"
-            style="
-              width: 100%;
-              height: calc(100% - 30px);
-              border: none;
-              outline: none;
-              resize: none;
-              background-color: white;
-              border: 1px solid #808080;
-            "
+            placeholder="Write a note or click Generate Story..."
           ></textarea>
         </div>
       </div>
 
-      <div class="window resizable" id="paint">
+      <!-- GemPaint Window -->
+      <div class="window resizable" id="paint" style="width: 560px; height: 420px;">
         <div class="window-titlebar">
-          <span class="window-title">GemPaint</span>
+          <div class="window-title-group">
+            <img class="window-titlebar-icon" data-icon="paint" src="/favicon.svg" alt="" />
+            <span class="window-title">GemPaint</span>
+          </div>
           <div class="window-controls">
-            <div class="window-minimize window-control-button">−</div>
-            <div class="window-close window-control-button">✕</div>
+            <button type="button" class="window-minimize window-control-button" title="Minimize" aria-label="Minimize">−</button>
+            <button type="button" class="window-maximize window-control-button" title="Maximize" aria-label="Maximize">□</button>
+            <button type="button" class="window-close window-control-button" title="Close" aria-label="Close">✕</button>
           </div>
         </div>
-        <div
-          class="window-content"
-          style="
-            display: flex;
-            flex-direction: column;
-            padding: 0;
-            margin: 0;
-            background-color: #c0c0c0;
-          "
-        >
+        <div class="window-content paint-window-content">
           <div class="paint-toolbar">
-            <div class="paint-colors">
-              <button
-                class="paint-color-swatch"
-                data-color="black"
-                style="background-color: black"
-              ></button>
-              <button
-                class="paint-color-swatch"
-                data-color="red"
-                style="background-color: red"
-              ></button>
-              <button
-                class="paint-color-swatch"
-                data-color="blue"
-                style="background-color: blue"
-              ></button>
-              <button
-                class="paint-color-swatch"
-                data-color="green"
-                style="background-color: green"
-              ></button>
-              <button
-                class="paint-color-swatch"
-                data-color="yellow"
-                style="background-color: yellow"
-              ></button>
-              <button class="paint-color-swatch" data-color="white" style="background-color: white">
-                E
-              </button>
+            <div class="paint-colors" role="group" aria-label="Brush Color">
+              <button type="button" class="paint-color-swatch" data-color="black" style="background-color: #111827" title="Black"></button>
+              <button type="button" class="paint-color-swatch" data-color="red" style="background-color: #ef4444" title="Red"></button>
+              <button type="button" class="paint-color-swatch" data-color="blue" style="background-color: #1d7de8" title="Blue"></button>
+              <button type="button" class="paint-color-swatch" data-color="green" style="background-color: #16a34a" title="Green"></button>
+              <button type="button" class="paint-color-swatch" data-color="yellow" style="background-color: #facc15" title="Yellow"></button>
+              <button type="button" class="paint-color-swatch paint-eraser-swatch" data-color="white" style="background-color: #ffffff" title="Eraser">E</button>
             </div>
-            <div class="paint-brush-sizes">
-              <button class="paint-size-button" data-size="2">S</button>
-              <button class="paint-size-button" data-size="5">M</button>
-              <button class="paint-size-button" data-size="10">L</button>
+            <div class="paint-brush-sizes" role="group" aria-label="Brush Size">
+              <button type="button" class="paint-size-button aqua-btn" data-size="2">S</button>
+              <button type="button" class="paint-size-button aqua-btn" data-size="5">M</button>
+              <button type="button" class="paint-size-button aqua-btn" data-size="10">L</button>
             </div>
-            <button class="paint-clear-button">Clear</button>
+            <button type="button" class="paint-clear-button aqua-btn">Clear</button>
           </div>
-          <canvas
-            id="paint-canvas"
-            style="flex-grow: 1; background-color: white; cursor: crosshair; display: block"
-          ></canvas>
+          <canvas id="paint-canvas"></canvas>
         </div>
       </div>
 
-      <div class="window resizable" id="doom">
+      <!-- Doom II Window -->
+      <div class="window resizable" id="doom" style="width: 640px; height: 460px;">
         <div class="window-titlebar">
-          <span class="window-title">Doom II</span>
+          <div class="window-title-group">
+            <img class="window-titlebar-icon" data-icon="doom" src="/favicon.svg" alt="" />
+            <span class="window-title">Doom II</span>
+          </div>
           <div class="window-controls">
-            <div class="window-minimize window-control-button">−</div>
-            <div class="window-close window-control-button">✕</div>
+            <button type="button" class="window-minimize window-control-button" title="Minimize" aria-label="Minimize">−</button>
+            <button type="button" class="window-maximize window-control-button" title="Maximize" aria-label="Maximize">□</button>
+            <button type="button" class="window-close window-control-button" title="Close" aria-label="Close">✕</button>
           </div>
         </div>
-        <div class="window-content" id="doom-content">
-        </div>
+        <div class="window-content" id="doom-content"></div>
       </div>
 
-      <div class="window resizable" id="gemini">
+      <!-- Gemini App Chat Window -->
+      <div class="window resizable" id="gemini" style="width: 440px; height: 400px;">
         <div class="window-titlebar">
-          <span class="window-title">Gemini App</span>
+          <div class="window-title-group">
+            <img class="window-titlebar-icon" data-icon="gemini" src="/favicon.svg" alt="" />
+            <span class="window-title">Gemini Messenger</span>
+          </div>
           <div class="window-controls">
-            <div class="window-minimize window-control-button">−</div>
-            <div class="window-close window-control-button">✕</div>
+            <button type="button" class="window-minimize window-control-button" title="Minimize" aria-label="Minimize">−</button>
+            <button type="button" class="window-maximize window-control-button" title="Maximize" aria-label="Maximize">□</button>
+            <button type="button" class="window-close window-control-button" title="Close" aria-label="Close">✕</button>
           </div>
         </div>
         <div class="window-content gemini-chat-content">
-          <div class="gemini-chat-history">
-          </div>
+          <div class="gemini-chat-history"></div>
           <div class="gemini-chat-input-area">
             <input type="text" class="gemini-chat-input" placeholder="Type your message..." />
-            <button class="gemini-chat-send">Send</button>
+            <button type="button" class="gemini-chat-send aqua-btn">Send</button>
           </div>
         </div>
       </div>
 
-      <div class="window resizable" id="minesweeper" style="width: 400px; height: 450px">
+      <!-- GemSweeper Window -->
+      <div class="window resizable" id="minesweeper" style="width: 390px; height: 445px;">
         <div class="window-titlebar">
-          <span class="window-title">GemSweeper</span>
+          <div class="window-title-group">
+            <img class="window-titlebar-icon" data-icon="minesweeper" src="/favicon.svg" alt="" />
+            <span class="window-title">GemSweeper</span>
+          </div>
           <div class="window-controls">
-            <div class="window-minimize window-control-button">−</div>
-            <div class="window-close window-control-button">✕</div>
+            <button type="button" class="window-minimize window-control-button" title="Minimize" aria-label="Minimize">−</button>
+            <button type="button" class="window-maximize window-control-button" title="Maximize" aria-label="Maximize">□</button>
+            <button type="button" class="window-close window-control-button" title="Close" aria-label="Close">✕</button>
           </div>
         </div>
-        <div
-          class="window-content minesweeper-content"
-          style="
-            display: flex;
-            flex-direction: column;
-            padding: 0;
-            margin: 0;
-            background-color: #c0c0c0;
-          "
-        >
+        <div class="window-content minesweeper-content">
           <div class="minesweeper-controls">
             <div class="minesweeper-info minesweeper-flag-count">🚩 10</div>
-            <button class="minesweeper-reset-button">🙂</button>
+            <button type="button" class="minesweeper-reset-button" title="New Game">🙂</button>
             <div class="minesweeper-info minesweeper-timer">⏱️ 0</div>
           </div>
           <div class="minesweeper-hint-area">
-            <button class="minesweeper-hint-button">💡 Hint</button>
-            <div class="minesweeper-commentary">Let's play! Click a square to start.</div>
+            <button type="button" class="minesweeper-hint-button aqua-btn">Hint</button>
+            <div class="minesweeper-commentary">Click any tile to begin.</div>
           </div>
           <div class="minesweeper-grid-container">
-            <div class="minesweeper-grid" id="minesweeper-board">
-            </div>
+            <div class="minesweeper-grid" id="minesweeper-board"></div>
           </div>
         </div>
       </div>
 
-      <div class="window resizable" id="imageViewer" style="width: 350px; height: 300px">
+      <!-- Image Viewer Window -->
+      <div class="window resizable" id="imageViewer" style="width: 420px; height: 340px;">
         <div class="window-titlebar">
-          <span class="window-title" id="image-viewer-title">Image Viewer</span>
+          <div class="window-title-group">
+            <img class="window-titlebar-icon" data-icon="imageViewer" src="/favicon.svg" alt="" />
+            <span class="window-title" id="image-viewer-title">Image Viewer</span>
+          </div>
           <div class="window-controls">
-            <div class="window-minimize window-control-button">−</div>
-            <div class="window-close window-control-button">✕</div>
+            <button type="button" class="window-minimize window-control-button" title="Minimize" aria-label="Minimize">−</button>
+            <button type="button" class="window-maximize window-control-button" title="Maximize" aria-label="Maximize">□</button>
+            <button type="button" class="window-close window-control-button" title="Close" aria-label="Close">✕</button>
           </div>
         </div>
-        <div
-          class="window-content image-viewer-content"
-          style="
-            padding: 0;
-            overflow: hidden;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background-color: #808080;
-          "
-        >
+        <div class="window-content image-viewer-content">
           <img
             id="image-viewer-img"
             src=""
             alt="Image"
-            style="max-width: 100%; max-height: 100%; object-fit: contain"
+            referrerPolicy="no-referrer"
           />
+          <div id="image-viewer-fallback" class="image-viewer-fallback" style="display: none;">
+            Preview unavailable for this file.
+          </div>
         </div>
       </div>
 
-      <div class="window resizable" id="mediaPlayer" style="width: 520px; height: 500px;">
+      <!-- GemPlayer — Retro MP3 Visualizer Skin Window -->
+      <div class="window resizable mp3-skin-window" id="mediaPlayer" style="width: 560px; height: 525px;">
         <div class="window-titlebar">
-          <span class="window-title">GemPlayer</span>
+          <div class="window-title-group">
+            <img class="window-titlebar-icon" data-icon="mediaPlayer" src="/favicon.svg" alt="" />
+            <span class="window-title">GemPlayer — MP3 Audio Visualizer</span>
+          </div>
           <div class="window-controls">
-            <div class="window-minimize window-control-button">−</div>
-            <div class="window-close window-control-button">✕</div>
+            <button type="button" class="window-minimize window-control-button" title="Minimize" aria-label="Minimize">−</button>
+            <button type="button" class="window-maximize window-control-button" title="Maximize" aria-label="Maximize">□</button>
+            <button type="button" class="window-close window-control-button" title="Close" aria-label="Close">✕</button>
           </div>
         </div>
         <div class="window-content media-player-content">
-          <div class="media-player-url-bar">
-            <input type="text" class="media-player-input" placeholder="Enter YouTube Video URL or ID" />
-            <button class="media-player-load-button">Load</button>
-          </div>
-          <div class="media-player-video-container">
-            <div id="youtube-player-mediaPlayer">
-                 <p class="media-player-status-message">Loading GemPlayer...</p>
+          <!-- Sculpted Metallic Top Control Strip -->
+          <div class="mp3-mode-strip">
+            <div class="mp3-tab-group" role="tablist" aria-label="Player Mode">
+              <button type="button" class="mp3-tab-btn active" id="mp3-tab-visualizer" data-mp3-tab="mp3">
+                MP3 Visualizer
+              </button>
+              <button type="button" class="mp3-tab-btn" id="mp3-tab-youtube" data-mp3-tab="youtube">
+                YouTube Video
+              </button>
+            </div>
+            <div class="mp3-drawer-toggles">
+              <button type="button" class="mp3-mini-btn" id="mp3-toggle-eq" title="Toggle 5-Band Equalizer">EQ</button>
+              <button type="button" class="mp3-mini-btn active" id="mp3-toggle-pl" title="Toggle Playlist">PL</button>
             </div>
           </div>
+
+          <!-- Retro Backlit LCD Readout Bezel -->
+          <div class="mp3-lcd-chassis" id="mp3-lcd-panel">
+            <div class="mp3-lcd-left">
+              <div class="mp3-lcd-timer" id="mp3-lcd-time">00:00</div>
+              <div class="mp3-lcd-meta" id="mp3-lcd-meta">192 kbps · 44 kHz</div>
+            </div>
+            <div class="mp3-lcd-center">
+              <div class="mp3-marquee-mask">
+                <div class="mp3-marquee-text" id="mp3-track-marquee">
+                  01. Aero Drift — Crystal Horizon (Radio Edit) · Click Play for Web Audio Synth
+                </div>
+              </div>
+              <div class="mp3-lcd-subrow">
+                <span id="mp3-status-text">STANDBY · STEREO</span>
+                <canvas id="mp3-vu-canvas" width="96" height="14" aria-label="Stereo VU Meter"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Primary Visualizer Stage (MP3 Mode) -->
+          <div class="mp3-visualizer-stage" id="mp3-visualizer-panel">
+            <div class="mp3-viz-viewport">
+              <canvas id="mp3-visualizer-canvas"></canvas>
+              <div class="mp3-viz-toolbar">
+                <button type="button" class="mp3-viz-preset active" data-viz-mode="spectrum">LED Spectrum</button>
+                <button type="button" class="mp3-viz-preset" data-viz-mode="plasma">WMP Plasma</button>
+                <button type="button" class="mp3-viz-preset" data-viz-mode="tunnel">Cyber Tunnel</button>
+                <button type="button" class="mp3-viz-preset" data-viz-mode="scope">Oscilloscope</button>
+              </div>
+            </div>
+
+            <!-- Collapsible 5-Band Equalizer -->
+            <div class="mp3-eq-drawer" id="mp3-eq-drawer" style="display: none;">
+              <div class="mp3-eq-header">
+                <span class="mp3-drawer-title">5-Band Equalizer</span>
+                <div class="mp3-eq-presets">
+                  <button type="button" class="mp3-eq-preset-btn" data-eq-preset="flat">Flat</button>
+                  <button type="button" class="mp3-eq-preset-btn" data-eq-preset="bass">Bass</button>
+                  <button type="button" class="mp3-eq-preset-btn active" data-eq-preset="trance">Trance</button>
+                  <button type="button" class="mp3-eq-preset-btn" data-eq-preset="crystal">Crystal</button>
+                </div>
+              </div>
+              <div class="mp3-eq-sliders">
+                <label class="mp3-eq-band">
+                  <input type="range" min="-12" max="12" value="3" step="1" data-eq-band="0" />
+                  <span>60Hz</span>
+                </label>
+                <label class="mp3-eq-band">
+                  <input type="range" min="-12" max="12" value="1" step="1" data-eq-band="1" />
+                  <span>250Hz</span>
+                </label>
+                <label class="mp3-eq-band">
+                  <input type="range" min="-12" max="12" value="0" step="1" data-eq-band="2" />
+                  <span>1kHz</span>
+                </label>
+                <label class="mp3-eq-band">
+                  <input type="range" min="-12" max="12" value="3" step="1" data-eq-band="3" />
+                  <span>4kHz</span>
+                </label>
+                <label class="mp3-eq-band">
+                  <input type="range" min="-12" max="12" value="4" step="1" data-eq-band="4" />
+                  <span>12kHz</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Collapsible Retro MP3 Playlist -->
+            <div class="mp3-playlist-drawer" id="mp3-playlist-drawer">
+              <div class="mp3-playlist-list" id="mp3-playlist-list"></div>
+            </div>
+          </div>
+
+          <!-- YouTube Video Mode (Preserved Original Feature) -->
+          <div class="mp3-youtube-stage" id="mp3-youtube-panel" style="display: none;">
+            <div class="media-player-url-bar">
+              <input
+                type="text"
+                class="media-player-input"
+                placeholder="Enter YouTube Video URL or ID"
+              />
+              <button type="button" class="media-player-load-button aqua-btn">Load</button>
+            </div>
+            <div class="media-player-video-container">
+              <div id="youtube-player-mediaPlayer">
+                <p class="media-player-status-message">Enter a YouTube URL or switch to YouTube mode to load video.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sculpted Glossy Metallic Transport Deck -->
           <div class="media-player-controls-panel">
-            <div class="media-player-buttons-group">
-                <button class="media-player-control-button" id="media-player-play" title="Play">▶</button>
-                <button class="media-player-control-button" id="media-player-pause" title="Pause">❚❚</button>
-                <button class="media-player-control-button" id="media-player-stop" title="Stop">■</button>
+            <div class="mp3-seek-row">
+              <div
+                class="media-player-progress-bar-container-placeholder"
+                id="mp3-seek-track"
+                role="slider"
+                aria-label="Seek Track"
+                tabindex="0"
+              >
+                <div class="media-player-progress-bar-placeholder" id="mp3-seek-fill"></div>
+              </div>
+              <span class="mp3-duration-label" id="mp3-duration-label">02:48</span>
             </div>
-            <div class="media-player-progress-bar-container-placeholder">
-                <div class="media-player-progress-bar-placeholder"></div>
-            </div>
-            <div class="media-player-volume-placeholder">
-                <span>🔊</span>
-                <div class="media-player-volume-slider-placeholder"></div>
+
+            <div class="mp3-transport-row">
+              <div class="media-player-buttons-group">
+                <button type="button" class="media-player-control-button" id="media-player-prev" title="Previous Track">⏮</button>
+                <button type="button" class="media-player-control-button mp3-play-primary" id="media-player-play" title="Play">▶</button>
+                <button type="button" class="media-player-control-button" id="media-player-pause" title="Pause">❚❚</button>
+                <button type="button" class="media-player-control-button" id="media-player-stop" title="Stop">■</button>
+                <button type="button" class="media-player-control-button" id="media-player-next" title="Next Track">⏭</button>
+              </div>
+
+              <div class="media-player-volume-placeholder">
+                <button type="button" class="mp3-mute-btn" id="mp3-mute-btn" title="Mute / Unmute">🔊</button>
+                <input
+                  type="range"
+                  id="mp3-volume-slider"
+                  class="mp3-volume-range"
+                  min="0"
+                  max="100"
+                  value="72"
+                  aria-label="Volume"
+                />
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-
-      <!-- Start Menu -->
-      <div class="start-menu" id="start-menu">
-        <div class="start-menu-item" data-app="myComputer">My Gemtop</div>
-        <div class="start-menu-item" data-app="chrome">Chrome</div>
-        <div class="start-menu-item" data-app="notepad">GemNotes</div>
-        <div class="start-menu-item" data-app="paint">GemPaint</div>
-        <div class="start-menu-item" data-app="doom">Doom II</div>
-        <div class="start-menu-item" data-app="gemini">Gemini App</div>
-        <div class="start-menu-item" data-app="minesweeper">GemSweeper</div>
-        <div class="start-menu-item" data-app="mediaPlayer">GemPlayer</div>
-      </div>
-
-      <!-- Taskbar -->
-      <div id="taskbar">
-        <button id="start-button">
-          <img
-            src="https://storage.googleapis.com/gemini-95-icons/start-gemini.png"
-            alt="Start"
-            style="width: 80px; height: 70px"
-          />
-        </button>
-        <div id="taskbar-apps">
+      <!-- Glossy Two-Column Early-2000s Start Menu -->
+      <div class="start-menu" id="start-menu" role="menu">
+        <div class="start-menu-header">
+          <div class="start-menu-avatar">
+            <img data-icon="mediaPlayer" src="/favicon.svg" alt="" />
+          </div>
+          <span class="start-menu-user">Gemini Aero</span>
+        </div>
+        <div class="start-menu-body">
+          <div class="start-menu-left">
+            <button type="button" class="start-menu-item" data-app="mediaPlayer">
+              <img data-icon="mediaPlayer" src="/favicon.svg" alt="" />
+              <span>GemPlayer MP3</span>
+            </button>
+            <button type="button" class="start-menu-item" data-app="chrome">
+              <img data-icon="chrome" src="/favicon.svg" alt="" />
+              <span>Chrome Browser</span>
+            </button>
+            <button type="button" class="start-menu-item" data-app="gemini">
+              <img data-icon="gemini" src="/favicon.svg" alt="" />
+              <span>Gemini Messenger</span>
+            </button>
+            <button type="button" class="start-menu-item" data-app="paint">
+              <img data-icon="paint" src="/favicon.svg" alt="" />
+              <span>GemPaint</span>
+            </button>
+            <button type="button" class="start-menu-item" data-app="notepad">
+              <img data-icon="notepad" src="/favicon.svg" alt="" />
+              <span>GemNotes</span>
+            </button>
+            <button type="button" class="start-menu-item" data-app="minesweeper">
+              <img data-icon="minesweeper" src="/favicon.svg" alt="" />
+              <span>GemSweeper</span>
+            </button>
+            <button type="button" class="start-menu-item" data-app="doom">
+              <img data-icon="doom" src="/favicon.svg" alt="" />
+              <span>Doom II</span>
+            </button>
+          </div>
+          <div class="start-menu-right">
+            <button type="button" class="start-menu-place" data-app="myComputer">
+              <img data-icon="myComputer" src="/favicon.svg" alt="" />
+              <span>My Gemtop</span>
+            </button>
+            <button type="button" class="start-menu-place" id="start-action-tile">
+              <span>Cascade Windows</span>
+            </button>
+            <button type="button" class="start-menu-place" id="start-action-desktop">
+              <span>Show Desktop</span>
+            </button>
+          </div>
+        </div>
+        <div class="start-menu-footer">
+          <button type="button" class="start-footer-btn" id="start-action-close-all">Close All Windows</button>
         </div>
       </div>
 
+      <!-- Glossy Translucent Blue Taskbar -->
+      <div id="taskbar">
+        <button type="button" id="start-button" aria-label="Start Menu">
+          <img data-icon="startOrb" src="/favicon.svg" alt="" />
+          <span>Start</span>
+        </button>
+
+        <div id="taskbar-apps"></div>
+
+        <div id="taskbar-tray">
+          <button type="button" class="tray-btn" id="tray-mp3-btn" title="Open GemPlayer MP3">♫</button>
+          <button type="button" class="tray-btn" id="tray-mute-btn" title="Toggle Audio Mute">🔊</button>
+          <div id="taskbar-clock" class="taskbar-clock" aria-label="System Clock">12:00 PM</div>
+          <button type="button" id="show-desktop-btn" title="Show Desktop" aria-label="Show Desktop"></button>
+        </div>
+      </div>
+
+      <!-- Paint Assistant -->
       <div id="paint-assistant">
         <div class="assistant-bubble">Thinking...</div>
         <img
           src="https://storage.googleapis.com/gemini-95-icons/robot-assistant.gif"
           alt="Paint Assistant"
           class="assistant-image"
+          referrerPolicy="no-referrer"
         />
       </div>
     </div>
-      <script type="module" src="/index.ts"></script>
+    <script type="module" src="/index.ts"></script>
   </body>
 </html>
